@@ -214,8 +214,10 @@ function jtCreatePost(){
 }
 function jtDeletePost(id, btn){
   if(!jtIsAdmin()) return;
-  if(!confirm("Ei post + video delete korben? Delete korle Google storage thekeo jayga free hobe.")) return;
-  var next=jtPosts().filter(function(p){ return String(p.id)!==String(id); }); jtSavePosts(next); jtRender();
+  if(!confirm("Ei post + video delete korben?")) return;
+  var next = jtPosts().filter(function(p){ return String(p.id) !== String(id); });
+  jtSavePosts(next);
+  jtRender();
 }
 function jtLike(id){ var a=jtPosts(); a.forEach(function(p){ if(String(p.id)===String(id)) p.likes=(p.likes||0)+1; }); jtSavePosts(a); jtRender(); }
 function jtAddAdminDelete(){ /* Admin Delete button render-ei add hoy */ }
