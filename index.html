@@ -37,7 +37,6 @@ footer b{color:#111}
 
 <div class="card" id="loginCard">
 <h2 style="margin:0">Login</h2>
-<p class="muted">Guest login thakbe, kintu Guest post korte parbe na. Google / Email diye login korle post kora jabe.</p>
 <div class="row">
 <button class="btn-blue" onclick="jtLoginGuest()">Continue as Guest</button>
 <button class="btn-green" onclick="jtLoginGoogle()">Login with Google</button>
@@ -200,7 +199,7 @@ function jtYoutubeEmbed(url){
 function jtCreatePost(){
   var u=jtUser(); if(!u){ alert("Age login koren."); return; }
   if(u.role==="guest"){ alert("Guest post korte parbe na. Google / Email diye login koren."); return; }
-  var text=document.getElementById("jtPostText").value.trim();
+  if(jtUser && jtUser.isGuest){ alert("Guests can only view. Please login with Google or Email to post."); return; }
   var files=document.getElementById("jtPostFiles").files;
   if(files && files.length>10){ alert("Ek post-e sorboccho 10 ta video. Prothom 10 ta rakha holo."); }
   var yt=jtYoutubeEmbed(document.getElementById("jtYoutube").value.trim());
