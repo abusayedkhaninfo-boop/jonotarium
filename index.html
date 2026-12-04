@@ -198,7 +198,6 @@ function jtYoutubeEmbed(url){
 }
 function jtCreatePost(){
   var u=jtUser(); if(!u){ alert("Age login koren."); return; }
-  if(u.role==="guest"){ alert("Guest post korte parbe na. Google / Email diye login koren."); return; }
   if(jtUser && jtUser.isGuest){ alert("Guests can only view. Please login with Google or Email to post."); return; }
   var files=document.getElementById("jtPostFiles").files;
   if(files && files.length>10){ alert("Ek post-e sorboccho 10 ta video. Prothom 10 ta rakha holo."); }
