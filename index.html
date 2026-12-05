@@ -50,13 +50,13 @@ footer b{color:#111}
 <div class="card" id="profileCard">
 <div class="post-head">
 <div class="avatar" id="jtAvatar">S</div>
-<div><b id="jtProfileName">Sayed</b><div class="muted" id="jtProfileInfo">Profile</div></div>
+<div><b id="jtProfileName">Sayed</b>< </div><button onclick="jtEditProfile()">✏️</button>
 </div>
 <input id="jtNameInput" placeholder="Your Name">
 <input id="jtPhotoInput" type="file" accept="image/*">
-<p class="muted" id="jtNameLockMsg"></p>
+
 <div class="row"><button class="btn-blue" onclick="jtSaveProfileUI()">Save Profile</button><button class="btn-grey" onclick="jtLogout()">Logout</button></div>
-<p class="muted">Photo jekono somoy change kora jabe. Name 3 mash-e 1 bar change kora jabe.</p>
+
 </div>
 
 <div class="card" id="postCard">
@@ -185,12 +185,22 @@ function jtSaveProfileUI(){
   var inp=document.getElementById("jtNameInput"); var val=(inp.value||"").trim();
   var file=document.getElementById("jtPhotoInput").files[0];
   if(val && val!==p.name){
-    if(!jtCanEditName()){ alert("Name ekhon locked. "+Math.ceil((p.lockedUntil-Date.now())/(24*60*60*1000))+" din por change korte parben."); }
+if(!jtCanEditName()){ alert("Name is locked. You can change it after " + Math.ceil((p.lockedUntil - Date.now()) / (1000*60*60*24)) + " days. Photo can be changed anytime."); return; }
     else { p.name=val; p.lastNameChange=Date.now(); p.lockedUntil=Date.now()+90*24*60*60*1000; jtSaveProf(p); alert("Name change hoye geche. Abar 3 mash por change korte parben."); }
   }
   if(file){ var r=new FileReader(); r.onload=function(){ p.photo=r.result; jtSaveProf(p); jtRender(); }; r.readAsDataURL(file); }
   else jtRender();
-}
+}function jtEditProfile(){
+  var p = jtEnsureProfile();
+  if(confirm("Do you want to change profile photo?")){
+    document.getElementById("jtPhotoInput").click();
+    return;
+  }
+  var nn = prompt("Enter new name:", p.name || "");
+  if(!nn) return;
+  document.getElementById("jtNameInput").value = nn;
+  jtSaveProfileUI();
+  }
 function jtYoutubeEmbed(url){
   if(!url) return "";
   var m=url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/); if(!m) return "";
@@ -228,8 +238,8 @@ function jtShowPage(name){
 function jtRender(){
   var p=jtEnsureProfile(); var u=jtUser(); var real=jtRealName();
   document.getElementById("jtProfileName").textContent=real;
-  document.getElementById("jtProfileInfo").textContent=(u? (u.role==="guest"?"Guest - post korte parbe na": "Logged in - "+(u.email||"")) : "Login koren")+" • Name lock: "+(jtCanEditName()?"Change kora jabe":"Locked (3 mash)");
-  document.getElementById("jtNameLockMsg").textContent=jtCanEditName()?"Name ekhon change kora jabe.":"Name locked - "+Math.ceil((p.lockedUntil-Date.now())/(24*60*60*1000))+" din por change korte parben.";
+  
+    
   document.getElementById("jtNameInput").value=real; document.getElementById("jtNameInput").disabled=!jtCanEditName();
   var av=document.getElementById("jtAvatar"); if(p.photo){ av.innerHTML='<img src="'+p.photo+'">'; } else { av.textContent=real.charAt(0).toUpperCase(); }
   var feed=document.getElementById("jtFeed"); var posts=jtPosts();
