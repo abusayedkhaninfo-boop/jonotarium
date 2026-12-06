@@ -50,14 +50,14 @@ footer b{color:#111}
 <div class="card" id="profileCard">
 <div class="post-head">
 <div class="avatar" id="jtAvatar">S</div>
-<div><b id="jtProfileName">Sayed</b>< </div><button onclick="jtEditProfile()">✏️</button>
+<div><b id="jtProfileName">Sayed</b> <button onclick="jtEditProfile()">✏️</button><div class="muted">Logged in</div></div>
 </div>
-<input id="jtNameInput" placeholder="Your Name">
+<div id="jtEditBox" style="display:none;"><input id="jtNameInput" placeholder="Your Name">
 <input id="jtPhotoInput" type="file" accept="image/*">
 
 <div class="row"><button class="btn-blue" onclick="jtSaveProfileUI()">Save Profile</button><button class="btn-grey" onclick="jtLogout()">Logout</button></div>
 
-</div>
+</div></div>
 
 <div class="card" id="postCard">
 <h3 style="margin:0">Create Post</h3>
@@ -190,17 +190,15 @@ if(!jtCanEditName()){ alert("Name is locked. You can change it after " + Math.ce
   }
   if(file){ var r=new FileReader(); r.onload=function(){ p.photo=r.result; jtSaveProf(p); jtRender(); }; r.readAsDataURL(file); }
   else jtRender();
-}function jtEditProfile(){
-  var p = jtEnsureProfile();
-  if(confirm("Do you want to change profile photo?")){
-    document.getElementById("jtPhotoInput").click();
-    return;
+function jtEditProfile(){
+  var box = document.getElementById("jtEditBox");
+  if(!box) return;
+  if(box.style.display === "none" || box.style.display === ""){
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
   }
-  var nn = prompt("Enter new name:", p.name || "");
-  if(!nn) return;
-  document.getElementById("jtNameInput").value = nn;
-  jtSaveProfileUI();
-  }
+}
 function jtYoutubeEmbed(url){
   if(!url) return "";
   var m=url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/); if(!m) return "";
