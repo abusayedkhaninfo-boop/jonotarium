@@ -237,10 +237,10 @@ function jtShowPage(name){
 function jtRender(){
   var p=jtEnsureProfile(); var u=jtUser(); var real=jtRealName();
   document.getElementById("jtProfileName").textContent=real;
-  
-    
-  document.getElementById("jtNameInput").value=real; document.getElementById("jtNameInput").disabled=!jtCanEditName();
-  var av=document.getElementById("jtAvatar"); if(p.photo){ av.innerHTML='<img src="'+p.photo+'">'; } else { av.textContent=real.charAt(0).toUpperCase(); }
+var _pn = document.getElementById("jtProfileName");
+if(_pn) _pn.textContent = p.name || "";
+var _ni = document.getElementById("jtNameInput");
+if(_ni) _ni.value = p.name || "";
   var feed=document.getElementById("jtFeed"); var posts=jtPosts();
   if(posts.length===0){ feed.innerHTML='<div class="card"><p class="muted">Ekhono kono post nai. Upor theke prothom post ta koren.</p></div>'; return; }
   feed.innerHTML="";
