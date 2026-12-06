@@ -236,7 +236,7 @@ function jtShowPage(name){
 }
 function jtRender(){
   var p=jtEnsureProfile(); var u=jtUser(); var real=jtRealName();
-  document.getElementById("jtProfileName").textContent=real;
+  
 var _pn = document.getElementById("jtProfileName");
 if(_pn) _pn.textContent = p.name || "";
 var _ni = document.getElementById("jtNameInput");
