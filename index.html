@@ -2271,7 +2271,7 @@ try{ var cfg={apiKey:"AIzaSyC_wAvwLVM4QbKpfg6kSW6ZjuqWSJGhazU",authDomain:"jonot
     var name = p.name || (u && (u.name||u.displayName)) || "";
     if(name==="Sayed") name="Name";
     if(name==="Google User" && p.name) name=p.name;
-    var photo = p.photo || (u && (u.photo||u.photoURL)) || "";
+    var photo = (u && p.uid===u.uid && (u.photo||u.photoURL)) || p.photo || (u && (u.photo||u.photoURL)) || "";
     return {name:name, photo:photo, rawName:(u&&u.name)||""};
   }
   function saveProfile(p){
